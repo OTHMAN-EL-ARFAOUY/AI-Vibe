@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Card Component</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .pricing-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1200px;
+        }
+        
+        .pricing-card {
+            width: 300px;
+            background-color: #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+        
+        .price {
+            font-size: 28px;
+            font-weight: 700;
+            color: #38a169;
+            margin-bottom: 20px;
+        }
+        
+        .price-period {
+            font-size: 14px;
+            color: #718096;
+            font-weight: normal;
+        }
+        
+        .features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+            color: #4a5568;
+            display: flex;
+            align-items: center;
+        }
+        
+        .features li:before {
+            content: "✓";
+            color: #38a169;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .btn {
+            background: #4299e1;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            width: 100%;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #3182ce;
+        }
+        
+        .popular {
+            position: relative;
+            border: 2px solid #4299e1;
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: #4299e1;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .pricing-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .pricing-card {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="pricing-container">
+        <!-- Basic Plan -->
+        <div class="pricing-card">
+            <h2 class="title">Basic Plan</h2>
+            <p class="price">$9.99 <span class="price-period">/month</span></p>
+            
+            <ul class="features">
+                <li>1 GB Storage</li>
+                <li>Basic Support</li>
+                <li>All Core Features</li>
+            </ul>
+            
+            <button class="btn">Start Trial</button>
+        </div>
+        
+        <!-- Popular Plan -->
+        <div class="pricing-card popular">
+            <div class="popular-badge">POPULAR</div>
+            <h2 class="title">Pro Plan</h2>
+            <p class="price">$19.99 <span class="price-period">/month</span></p>
+            
+            <ul class="features">
+                <li>10 GB Storage</li>
+                <li>Priority Support</li>
+                <li>All Core Features</li>
+                <li>Advanced Analytics</li>
+            </ul>
+            
+            <button class="btn">Get Started</button>
+        </div>
+        
+        <!-- Enterprise Plan -->
+        <div class="pricing-card">
+            <h2 class="title">Enterprise Plan</h2>
+            <p class="price">$49.99 <span class="price-period">/month</span></p>
+            
+            <ul class="features">
+                <li>Unlimited Storage</li>
+                <li>24/7 Support</li>
+                <li>All Features</li>
+                <li>Custom Solutions</li>
+                <li>Dedicated Account Manager</li>
+            </ul>
+            
+            <button class="btn">Contact Sales</button>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript component for creating pricing cards
+        class PricingCard {
+            constructor(containerId, options) {
+                this.container = document.getElementById(containerId);
+                this.options = options;
+                this.render();
+            }
+            
+            render() {
+                const card = document.createElement('div');
+                card.className = 'pricing-card';
+                
+                if (this.options.popular) {
+                    card.classList.add('popular');
+                    const badge = document.createElement('div');
+                    badge.className = 'popular-badge';
+                    badge.textContent = 'POPULAR';
+                    card.appendChild(badge);
+                }
+                
+                card.innerHTML += `
+                    <h2 class="title">${this.options.title}</h2>
+                    <p class="price">${this.options.price} <span class="price-period">${this.options.period || '/month'}</span></p>
+                    <ul class="features">
+                        ${this.options.features.map(feature => `<li>${feature}</li>`).join('')}
+                    </ul>
+                    <button class="btn">${this.options.buttonText || 'Get Started'}</button>
+                `;
+                
+                // Add event listener to the button
+                const button = card.querySelector('.btn');
+                button.addEventListener('click', this.options.onButtonClick || (() => {}));
+                
+                this.container.appendChild(card);
+            }
+        }
+        
+        // Example of how to use the component
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.pricing-container');
+            
+            // You could create new cards programmatically like this:
+            /*
+            new PricingCard('pricing-container', {
+                title: 'Custom Plan',
+                price: '$29.99',
+                period: '/month',
+                features: ['5 GB Storage', 'Premium Support', 'All Features'],
+                buttonText: 'Try Now',
+                onButtonClick: () => alert('Custom plan selected!')
+            });
+            */
+        });
+    </script>
+</body>
+</html>
